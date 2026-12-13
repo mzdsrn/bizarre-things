@@ -15,7 +15,9 @@ import mindustry.content.StatusEffects;
 import mindustry.ctype.ContentType;
 import mindustry.entities.Units;
 import mindustry.gen.Building;
+import mindustry.graphics.Drawf;
 import mindustry.graphics.Layer;
+import mindustry.graphics.Pal;
 import mindustry.type.StatusEffect;
 import mindustry.world.Block;
 import mindustry.world.blocks.ItemSelection;
@@ -27,6 +29,7 @@ public class StatusSpreader extends Block {
         super(name);
         update = true;
         solid = true;
+        sync = true;
         configurable = true;
         config(StatusEffect.class, (StatusSpreaderBuild b, StatusEffect s) ->{
             if(!configurable) return;
@@ -40,6 +43,12 @@ public class StatusSpreader extends Block {
         effect = Core.atlas.find(name + "-effect");
     }
 
+    @Override
+    public void drawPlace(int x, int y, int rotation, boolean valid) {
+        super.drawPlace(x, y, rotation, valid);
+        Drawf.dashCircle(x * Vars.tilesize, y * Vars.tilesize, range, Pal.placing);
+    }
+
     public class StatusSpreaderBuild extends Building {
         public StatusEffect statusEffect;
 
@@ -49,9 +58,13 @@ public class StatusSpreader extends Block {
                 table,
                 Vars.content.statusEffects(),
                 () -> statusEffect,
-                s -> statusEffect = s
+                this::configure
             );
+        }
 
+        @Override
+        public Object config() {
+            return statusEffect;
         }
 
         @Override
@@ -68,11 +81,11 @@ public class StatusSpreader extends Block {
         public void draw() {
             super.draw();
             if(statusEffect != null && !statusEffect.name.equals("none")){
+                Color color = statusEffect.color != null ? statusEffect.color : Color.valueOf("#ffffff");
+                Draw.color(color);
                 Draw.rect(effect, x, y);
                 Draw.z(Layer.effect);
                 Lines.stroke(1.5f);
-                Color color = statusEffect.color != null ? statusEffect.color : Color.valueOf("#ffffff");
-                Draw.color(color);
                 Draw.alpha((Mathf.sinDeg(Time.time / 60) + 1) / 2);
                 Lines.circle(x, y, range);
             }
@@ -81,13 +94,13 @@ public class StatusSpreader extends Block {
         @Override
         public void write(Writes write) {
             super.write(write);
-            write.b(statusEffect == null ? StatusEffects.none.id : statusEffect.id);
+            write.s(statusEffect == null ? StatusEffects.none.id : statusEffect.id);
         }
 
         @Override
         public void read(Reads read) {
             super.read(read);
-            statusEffect = Vars.content.getByID(ContentType.status, read.b());
+            statusEffect = Vars.content.getByID(ContentType.status, read.s());
         }
     }
 }

@@ -86,7 +86,7 @@ public class Ege extends Turret {
                 }
             });
 
-            Groups.bullet.forEach(e -> {
+            Groups.bullet.each(e -> {
                 if (!fah && e.team == team) {
                     return;
                 }
