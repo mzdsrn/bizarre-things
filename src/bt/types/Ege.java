@@ -24,7 +24,7 @@ public class Ege extends Turret {
     public float force = 45;
     public Color mainColor = new Color(1, 0, 1, 1);
     public StatusEffect hitStatus;
-    public Effect hitEffect, shootEffect;
+    public Effect hitEffect, wandrungeEffect;
     public boolean fah;
 
     private static final Vec2 tmp = new Vec2();
@@ -46,8 +46,10 @@ public class Ege extends Turret {
                 return;
             }
 
-            float x = this.x;
-            float y = this.y;
+            float rotation = this.rotation;
+
+            float x = this.x + Angles.trnsx(rotation - 90, shootX, shootY);
+            float y = this.y + Angles.trnsx(rotation - 90, shootX, shootY);
 
             float halfAngle = maxAngle / 2f;
 
@@ -105,9 +107,6 @@ public class Ege extends Turret {
                     e.vel().add(tmp);
                 }
             });
-            if(shootEffect != null){
-                shootEffect.at(x, y, Mathf.random(0f, 360f));
-            }
 
             Vars.indexer.allBuildings(x, y, maxDist * 2, e -> {
                 if (e == this || (!fah && e.team == team)) {
@@ -126,16 +125,17 @@ public class Ege extends Turret {
 
                 e.damageContinuous(damage * buildingDamageMultiplier);
             });
-            if(shootEffect != null){
-                shootEffect.at(x, y, Mathf.random(0f, 360f));
+            if(wandrungeEffect != null){
+                wandrungeEffect.at(x, y, Mathf.random(0f, 360f));
             }
         }
 
         @Override
         public void draw() {
             super.draw();
-            float x = this.x;
-            float y = this.y;
+            float rotation = this.rotation;
+            float x = this.x + Angles.trnsx(rotation - 90, shootX, shootY);
+            float y = this.y + Angles.trnsy(rotation - 90, shootX, shootY);
             if(warmup() > 0.0001f) {
                 float halfAngle = maxAngle / 2f;
                 color.set(1, 1, 1, 1).lerp(mainColor, warmup());

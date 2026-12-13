@@ -17,7 +17,7 @@ public class Blocks {
             size = 3;
             hitStatus = Statuses.seoFyrhto;
             hitEffect = Fx.ege;
-            shootEffect = Fx.ege;
+            wandrungeEffect = Fx.ege;
         }};
         fahEge = new Ege("fah-ege"){{
             requirements(Category.turret, ItemStack.with());
