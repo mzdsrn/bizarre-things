@@ -1,50 +1,36 @@
 package bt.contents;
 
-import arc.func.Func2;
-import mindustry.entities.bullet.BulletType;
-import mindustry.graphics.Pal;
+import arc.graphics.Color;
+import bt.types.Ege;
+import bt.types.StatusSpreader;
+import mindustry.Vars;
+import mindustry.type.Category;
+import mindustry.type.ItemStack;
 import mindustry.world.Block;
-import mindustry.world.blocks.defense.turrets.PowerTurret;
-import mindustry.world.blocks.defense.turrets.TractorBeamTurret;
 
 public class Blocks {
-    public static Block reversedParallax, groundParallax, healEnemies;
+    public static Block ege, fahEge, statusSpreader;
 
     public static void load(){
-        reversedParallax = parallax("reversed-parallax", (t, p) ->{
-            t.force = -p.force * 2;
-            t.damage = p.damage;
-            return t;
-        });
-        groundParallax = parallax("ground-parallax", (t, p) ->{
-            t.force = p.force;
-            t.damage = p.damage;
-            t.targetGround = true;
-            return t;
-        });
-        healEnemies = new PowerTurret("heal-enemies"){{
-            consumePower(0.5f);
-            size = 2;
-            shootType = new BulletType(3, 0){{
-                lifetime = 180;
-                trailSinScl = 10;
-                trailColor = Pal.heal;
-                damage = -10;
-            }};
+        ege = new Ege("ege"){{
+            requirements(Category.turret, ItemStack.with());
+            size = 3;
+            hitStatus = Statuses.seoFyrhto;
+            hitEffect = Fx.ege;
+            shootEffect = Fx.ege;
         }};
-    }
-
-    private static TractorBeamTurret parallax(String name, Func2<TractorBeamTurret, TractorBeamTurret, TractorBeamTurret> setting){
-        return setting.get(
-            new TractorBeamTurret(name){{
-                TractorBeamTurret pty = (TractorBeamTurret) mindustry.content.Blocks.parallax;
-                health = pty.health;
-                buildTime = pty.health;
-                requirements = pty.requirements;
-                buildVisibility = pty.buildVisibility;
-                size = pty.size;
-            }},
-            (TractorBeamTurret) mindustry.content.Blocks.parallax
-        );
+        fahEge = new Ege("fah-ege"){{
+            requirements(Category.turret, ItemStack.with());
+            size = 3;
+            hitStatus = Statuses.seoFyrhto;
+            mainColor = new Color(1, 0, 0, 1);
+            maxAngle = 60;
+            maxDist = 45 * Vars.tilesize;
+            fah = true;
+        }};
+        statusSpreader = new StatusSpreader("status-spreader"){{
+            range = Vars.tilesize * 10;
+            requirements(Category.effect, ItemStack.with());
+        }};
     }
 }

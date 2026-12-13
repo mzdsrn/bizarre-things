@@ -1,10 +1,8 @@
 package bt;
 
-import arc.*;
-import arc.util.*;
-import mindustry.game.EventType.*;
+import bt.contents.Blocks;
+import bt.contents.Statuses;
 import mindustry.mod.*;
-import mindustry.ui.dialogs.*;
 
 public class JavaMod extends Mod{
 
@@ -13,6 +11,8 @@ public class JavaMod extends Mod{
 
     @Override
     public void loadContent(){
+        Statuses.load();
+        Blocks.load();
     }
 
 }
