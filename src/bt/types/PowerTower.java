@@ -2,6 +2,7 @@ package bt.types;
 
 import arc.Core;
 import arc.graphics.g2d.Draw;
+import arc.graphics.g2d.TextureRegion;
 import arc.math.Mathf;
 import mindustry.Vars;
 import mindustry.entities.Units;
@@ -10,12 +11,37 @@ import mindustry.graphics.Drawf;
 import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.world.blocks.power.PowerBlock;
+import mindustry.world.consumers.ConsumePower;
+import mindustry.world.meta.Stat;
 
 public class PowerTower extends PowerBlock {
     public float consumesPowerAmount, range, laserStroke, damage;
+    public TextureRegion laserLine, laserStart, laserEnd;
     public PowerTower(String name) {
         super(name);
         consumesPower = true;
+    }
+
+    @Override
+    public ConsumePower consumePower(float powerPerTick) {
+        ConsumePower consumePower = super.consumePower(powerPerTick);
+        consumesPowerAmount = consumePower.usage;
+        return consumePower;
+    }
+
+    @Override
+    public void load() {
+        super.load();
+        laserLine = Core.atlas.find(name + "-laser", "point-laser");
+        laserStart = Core.atlas.find(name + "-laser-start", "point-laser-center");
+        laserEnd = Core.atlas.find(name + "-laser-end", "point-laser-center");
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.range, range);
+        stats.add(Stat.damage, damage);
     }
 
     @Override
@@ -30,7 +56,7 @@ public class PowerTower extends PowerBlock {
             super.updateTile();
             if(power.status > consumesPowerAmount && enabled){
                 Vars.indexer.allBuildings(x, y, range, b ->{
-                    if(b.team == team && b.block == PowerTower.this){
+                    if(b.team == team && b.block instanceof PowerTower){
                         Units.nearbyEnemies(team,
                             Math.min(x, b.x) - 3,
                             Math.min(y, b.y) - 3,
@@ -49,6 +75,8 @@ public class PowerTower extends PowerBlock {
                                 e.damageContinuous(damage);
                             }
                         });
+                        ((PowerTowerBuild) b).beConnected(this);
+                        connect((PowerTowerBuild) b);
                     }
                 });
             }
@@ -59,17 +87,20 @@ public class PowerTower extends PowerBlock {
             super.draw();
             if(power.status > consumesPowerAmount && enabled){
                 Draw.z(Layer.effect);
-                Draw.color(Pal.powerLight);
                 Vars.indexer.allBuildings(x, y, range, b ->{
                     if(b.team == team && b.block == PowerTower.this){
-                        Drawf.laser(Core.atlas.find("point-laser"), Core.atlas.find("point-laser-center"), Core.atlas.find("point-laser-center"), x, y, b.x, b.y);
+                        Drawf.laser(laserLine, laserStart, laserEnd, x, y, b.x, b.y);
                     }
                 });
             }
         }
+
+        public void beConnected(PowerTowerBuild build){
+        }
+        public void connect(PowerTowerBuild build){
+        }
     }
 
-    // I found the formula from Internet.
     private static float dist(float px, float py, float ax, float ay, float bx, float by){
         float abx = bx - ax;
         float aby = by - ay;

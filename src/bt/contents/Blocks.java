@@ -9,7 +9,6 @@ import mindustry.content.Items;
 import mindustry.type.Category;
 import mindustry.type.ItemStack;
 import mindustry.world.Block;
-import mindustry.world.blocks.defense.turrets.PowerTurret;
 
 public class Blocks {
     public static Block ege, fahEge, statusSpreader, copperTower;
@@ -18,6 +17,7 @@ public class Blocks {
         ege = new Ege("ege"){{
             requirements(Category.turret, ItemStack.with());
             size = 3;
+            health = 1200;
             hitStatus = Statuses.seoFyrhto;
             hitEffect = Fx.ege;
             wandrungeEffect = Fx.ege;
@@ -27,6 +27,7 @@ public class Blocks {
         fahEge = new Ege("fah-ege"){{
             requirements(Category.turret, ItemStack.with());
             size = 3;
+            health = 1200;
             hitStatus = Statuses.seoFyrhto;
             mainColor = new Color(1, 0, 0, 1);
             maxAngle = 60;
@@ -42,7 +43,6 @@ public class Blocks {
             requirements(Category.effect, ItemStack.with(Items.copper, 120, Items.lead, 10));
             laserStroke = 1;
             size = 3;
-            consumesPowerAmount = 0.5f;
             consumePower(0.5f);
             range = 50 * Vars.tilesize;
             damage = 5;

@@ -21,6 +21,7 @@ import mindustry.graphics.Pal;
 import mindustry.type.StatusEffect;
 import mindustry.world.Block;
 import mindustry.world.blocks.ItemSelection;
+import mindustry.world.meta.Stat;
 
 public class StatusSpreader extends Block {
     public float range;
@@ -47,6 +48,12 @@ public class StatusSpreader extends Block {
     public void drawPlace(int x, int y, int rotation, boolean valid) {
         super.drawPlace(x, y, rotation, valid);
         Drawf.dashCircle(x * Vars.tilesize, y * Vars.tilesize, range, Pal.placing);
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.range, range);
     }
 
     public class StatusSpreaderBuild extends Building {
@@ -98,8 +105,13 @@ public class StatusSpreader extends Block {
         }
 
         @Override
-        public void read(Reads read) {
-            super.read(read);
+        public byte version() {
+            return 0;
+        }
+
+        @Override
+        public void read(Reads read, byte revision) {
+            super.read(read, revision);
             statusEffect = Vars.content.getByID(ContentType.status, read.s());
         }
     }

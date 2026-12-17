@@ -16,6 +16,7 @@ import mindustry.gen.Groups;
 import mindustry.graphics.Layer;
 import mindustry.type.StatusEffect;
 import mindustry.world.blocks.defense.turrets.Turret;
+import mindustry.world.meta.Stat;
 
 public class Ege extends Turret {
     public float maxDist = 40 * Vars.tilesize;
@@ -37,6 +38,12 @@ public class Ege extends Turret {
         super(name);
         shootCone = maxAngle;
         range = maxDist;
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.damage, damage);
     }
 
     public class EgeBuild extends TurretBuild {
@@ -103,7 +110,7 @@ public class Ege extends Turret {
 
                 tmp.set(e.x - x, e.y - y);
                 if (tmp.len2() > 0.0001f) {
-                    tmp.nor().scl(force * 0.4f);
+                    tmp.nor().scl(force * 0.1f);
                     e.vel().add(tmp);
                 }
             });
