@@ -26,6 +26,7 @@ import mindustry.world.meta.Stat;
 public class StatusSpreader extends Block {
     public float range;
     public TextureRegion effect;
+    public boolean friendly;
     public StatusSpreader(String name) {
         super(name);
         update = true;
@@ -79,7 +80,7 @@ public class StatusSpreader extends Block {
             super.update();
             if(statusEffect == null || statusEffect.name.equals("none")) return;
             Units.nearby(x - range, y - range, range * 2, range * 2, u ->{
-                if(!u.within(x, y, range + u.hitSize/2f)) return;
+                if(!u.within(x, y, range + u.hitSize/2f) || (friendly && u.team == team)) return;
                 u.apply(statusEffect, 60);
             });
         }

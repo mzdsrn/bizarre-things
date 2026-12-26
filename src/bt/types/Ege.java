@@ -9,6 +9,7 @@ import arc.math.Interp;
 import arc.math.Mathf;
 import arc.math.geom.Vec2;
 import mindustry.Vars;
+import mindustry.content.Bullets;
 import mindustry.entities.Effect;
 import mindustry.entities.Units;
 import mindustry.entities.bullet.BulletType;
@@ -29,9 +30,6 @@ public class Ege extends Turret {
     public boolean fah;
 
     private static final Vec2 tmp = new Vec2();
-    private static final BulletType bullet = new BulletType(){{
-        speed = 0;
-    }};
     private static final Color color = new Color();
 
     public Ege(String name) {
@@ -169,7 +167,7 @@ public class Ege extends Turret {
 
         @Override
         public BulletType peekAmmo() {
-            return bullet;
+            return Bullets.placeholder;
         }
     }
 }
