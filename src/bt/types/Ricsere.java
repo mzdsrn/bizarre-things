@@ -10,6 +10,7 @@ import mindustry.world.blocks.defense.turrets.Turret;
 public class Ricsere extends Turret {
     public Ricsere(String name) {
         super(name);
+        shootCone = 360;
     }
 
     public void ricsian(RicsereBuild rb, Bullet b) {}

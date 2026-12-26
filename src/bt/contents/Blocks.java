@@ -71,11 +71,9 @@ public class Blocks {
                     backColor = Pal.thoriumPink;
                     frontColor = Color.white;
                     trailLength = 18;
-                    trailSinScl = 8;
-                    trailSinMag = 5;
-                    trailWidth = 8;
-                    width = 8;
-                    height = 9;
+                    trailWidth = 10;
+                    width = 16;
+                    height = 18;
                     damage = 95;
                     pierceCap = 5;
                     pierceBuilding = true;
@@ -103,12 +101,12 @@ public class Blocks {
                 size = 3;
                 health = 420;
                 spawnTime = 120;
-                consumePower(3);
+                consumePower(5);
                 bulletType = new Hiersumere2BulletType(){{
                     backColor = Pal.techBlue;
                     frontColor = Color.white;
-                    width = 7;
-                    height = 7;
+                    width = 10;
+                    height = 10;
                     damage = 95;
                     lifetime = 40;
                     hitSound = Sounds.shootToxopidShotgun;
@@ -120,7 +118,7 @@ public class Blocks {
                         lineEffect = Effects.hiersumere2l;
                         endEffect = Effects.hiersumere2l;
                         pointEffect = Effects.hiersumere2p;
-                        damage = 8000;
+                        damage = 1000;
                         length = Vars.tilesize * 90;
                     }};
                 }};
@@ -143,6 +141,7 @@ public class Blocks {
             range = Vars.tilesize * 80;
             size = 3;
             health = 500;
+            rotateSpeed = 100;
         }};
     }
 }
