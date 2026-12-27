@@ -1,10 +1,15 @@
 package bt.types;
 
+import arc.struct.ObjectMap;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
 import mindustry.entities.bullet.BulletType;
 import mindustry.gen.Building;
+import mindustry.graphics.Pal;
+import mindustry.ui.Bar;
 import mindustry.world.Block;
+import mindustry.world.meta.Stat;
+import mindustry.world.meta.StatValues;
 
 public class Hiersumere extends Block {
     public float spawnTime;
@@ -13,6 +18,19 @@ public class Hiersumere extends Block {
     public Hiersumere(String name) {
         super(name);
         update = true;
+    }
+
+    @Override
+    public void setStats() {
+        super.setStats();
+        stats.add(Stat.productionTime, spawnTime);
+        stats.add(Stat.ammo, StatValues.ammo(ObjectMap.of(this, bulletType)));
+    }
+
+    @Override
+    public void setBars() {
+        super.setBars();
+        addBar("progress", (HiersumereBuild hb) -> new Bar("bar.progress", Pal.placing, hb::fraction));
     }
 
     public void draw(HiersumereBuild build) {

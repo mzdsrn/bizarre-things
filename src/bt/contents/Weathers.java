@@ -7,9 +7,8 @@ public class Weathers {
     public static Weather explosion;
     public static void load(){
         explosion = new ExplosionWeather("explosion"){{
-            explodingChance = 0.5f;
+            explodingChance = 0.05f;
             maxAmount = 5;
-            hidden = true;
         }};
     }
 }

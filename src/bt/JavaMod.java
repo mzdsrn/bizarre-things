@@ -6,6 +6,7 @@ import bt.contents.Weathers;
 import mindustry.mod.*;
 
 public class JavaMod extends Mod{
+    public static final String name = "bizarre-things";
 
     public JavaMod(){
     }

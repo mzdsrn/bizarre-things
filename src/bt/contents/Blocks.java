@@ -1,22 +1,30 @@
 package bt.contents;
 
+import arc.Core;
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.Lines;
+import arc.math.Mathf;
+import bt.JavaMod;
 import bt.types.*;
 import mindustry.Vars;
 import mindustry.content.Fx;
 import mindustry.content.Items;
 import mindustry.entities.bullet.RailBulletType;
-import mindustry.gen.Sounds;
+import mindustry.entities.pattern.ShootAlternate;
+import mindustry.entities.pattern.ShootHelix;
+import mindustry.entities.pattern.ShootPattern;
+import mindustry.entities.pattern.ShootSpread;
+import mindustry.gen.*;
 import mindustry.graphics.Layer;
 import mindustry.graphics.Pal;
 import mindustry.type.Category;
 import mindustry.type.ItemStack;
 import mindustry.world.Block;
+import mindustry.world.blocks.defense.turrets.PowerTurret;
 
 public class Blocks {
-    public static Block ege, fahEge, statusSpreader, friendlyStatusSpreader, copperTower, hiersumere1, hiersumere2, ricsere;
+    public static Block ege, fahEge, statusSpreader, friendlyStatusSpreader, copperTower, hiersumere1, hiersumere2, ricsere, sweord;
 
     public static void load(){
         ege = new Ege("ege"){{
@@ -142,6 +150,64 @@ public class Blocks {
             size = 3;
             health = 500;
             rotateSpeed = 100;
+        }};
+        sweord = new PowerTurret("sweord"){{
+            consumePower(10);
+            requirements(Category.turret, ItemStack.with());
+            size = 4;
+            recoil = 10;
+            reload = 30;
+            xRand = Vars.tilesize * 4;
+            shoot = new ShootPattern(){{
+                shots = 5;
+            }};
+            range = Vars.tilesize * 50;
+            shootType = new SweordBulletType(JavaMod.name + "-sweord-bullet"){{
+                speed = 5;
+                damage = 300;
+                pierceCap = 10;
+                pierceArmor = true;
+                frontColor = Pal.surge;
+                backColor = Color.white;
+                lightColor = Pal.surge;
+                lightOpacity = 0.8f;
+                lineAmount = 30;
+                lineEffectSpace = 12;
+                lineEffectStartingSpace = 6;
+                lineEffect = Effects.sweordLine;
+                lineColor = Pal.surge;
+                width = 32;
+                height = 32;
+                shrinkX = 0;
+                shrinkY = 0;
+                lifetime = 240;
+                hitEffect = Fx.none;
+                despawnEffect = Fx.none;
+                ammoUseEffect = Fx.none;
+                velocityScaleRandMax = 1.1f;
+                velocityScaleRandMin = 0.9f;
+                knockback = 5;
+            }
+
+                @Override
+                public void update(Bullet b) {
+                    super.update(b);
+                    Effects.sweordEffect.at(b.x, b.y, Mathf.random(360f));
+                }
+
+                @Override
+                public void hitEntity(Bullet b, Hitboxc entity, float health) {
+                    super.hitEntity(b, entity, health);
+                    if (entity instanceof Healthc healthc) {
+                        healthc.damage(b.damage);
+                    }
+                }
+
+                @Override
+                public float shieldDamage(Bullet b) {
+                    return Float.MAX_VALUE;
+                }
+            };
         }};
     }
 }
